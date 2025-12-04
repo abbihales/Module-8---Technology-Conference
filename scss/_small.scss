@@ -1,0 +1,322 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS. */
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+  
+  /* Apply a natural box layout model to all elements */
+  * {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+  }
+  
+  /* --------------------------- BODY --------------------------- */
+  body {
+    font-family: $defaultFont;
+    font-weight: $lightWeight;
+    min-width: 320px;
+  }
+  
+  /* --------------------------- HEADER --------------------------- */
+  #headerWrapper {
+    background-color: white;
+    width: 100%;
+  }
+  
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem $gutter;
+  
+    img {
+      max-width: 250px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+  
+  /* --------------------------- NAVIGATION BAR --------------------------- */
+  #navWrapper {
+    background-color: #4a5568;
+    width: 100%;
+  }
+  
+  nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: none;
+    font-size: 1.2rem;
+  
+    li {
+      text-align: center;
+  
+      a {
+        color: white;
+        display: block;
+        padding: 1rem $gutter;
+        text-decoration: none;
+        transition: background 0.3s ease;
+  
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.1);
+        }
+      }
+  
+      &.active a {
+        background-color: rgb(64, 63, 63);
+      }
+    }
+  }
+  
+  nav ul.active {
+    display: block;
+  }
+  
+  /* --------------------------- HAMBURGER BUTTON --------------------------- */
+  #hamburgerBtn {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  
+  #hamburgerBtn span {
+    position: absolute;
+    left: 22%;
+    width: 56%;
+    height: 3px;
+    background: $pColor;
+    border-radius: 2px;
+  }
+  
+  #hamburgerBtn span:nth-child(1) {
+    top: 25%;
+  }
+  #hamburgerBtn span:nth-child(2) {
+    top: 45%;
+  }
+  #hamburgerBtn span:nth-child(3) {
+    top: 65%;
+  }
+  
+  /* Transform into X when clicked */
+  #hamburgerBtn.open span:nth-child(1) {
+    transform: rotate(45deg);
+    top: 45%;
+  }
+  
+  #hamburgerBtn.open span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  #hamburgerBtn.open span:nth-child(3) {
+    transform: rotate(-45deg);
+    top: 45%;
+  }
+  
+  /* --------------------------- DESKTOP NAVIGATION --------------------------- */
+  @media (min-width: 768px) {
+    header {
+      img {
+        max-width: 350px;
+      }
+    }
+  
+    #hamburgerBtn {
+      display: none;
+    }
+  
+    nav ul {
+      display: flex !important;
+      flex-direction: row;
+      justify-content: center;
+      gap: 0;
+  
+      li a {
+        padding: 1.25rem 2rem;
+      }
+    }
+  }
+  
+  /* --------------------------- SMALLER SCREENS --------------------------- */
+  @media (max-width: 767px) {
+    header img {
+      max-width: 180px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    header img {
+      max-width: 150px;
+    }
+  }
+  
+  /* --------------------------- MAIN --------------------------- */
+  main {
+    h1 {
+      padding: 1rem $gutter .5rem $gutter;
+      font-size: 1.5rem;
+      color: $tColor;
+      font-weight: $lightWeight;
+    }
+  
+    h2 {
+      font-weight: $lightWeight;
+      color: $tColor;
+    }
+  
+    p {
+      padding: 0.5rem $gutter;
+      color: $pColor;
+      line-height: $leading;
+    }
+  
+    h3 {
+      font-weight: $lightWeight;
+      color: $tColor;
+      font-style: italic;
+    }
+  
+    h1,
+    h2,
+    h3,
+    p {
+      padding-left: $gutter;
+    }
+  }
+  
+  .hero {
+    position: relative;
+  
+    video {
+      width: 100%;
+      height: auto;
+    }
+  
+    div {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      color: white;
+      text-align: center;
+      background: linear-gradient(
+        90deg,
+        rgba(74, 85, 104, 1) 0%,
+        rgba(74, 85, 104, 0.85) 55%,
+        rgba(74, 85, 104, 0.5) 100%
+      );
+      padding: 10px;
+  
+      h3 {
+        font-weight: $lightWeight;
+        font-size: 1.5rem;
+        color: white;
+      }
+  
+      p {
+        color: white;
+        font-weight: $lightWeight;
+        font-size: 1.2rem;
+  
+        a {
+          color: $sColor;
+        }
+      }
+    }
+  }
+  
+  /* --------------------------- CARD STUFF --------------------------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $gutter;
+    justify-items: center;
+    padding: 1rem $gutter;
+  }
+  
+  /* Make the third card span both columns and center it */
+  .flip-card:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  
+  .flip-card {
+    background-color: transparent;
+    width: 333px;
+    height: 500px;
+    border: 1px solid #f1f1f1;
+    perspective: 1000px;
+    overflow: hidden;
+  
+    h1 {
+      color: white;
+    }
+  
+    p {
+      color: white;
+    }
+  }
+  
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+  }
+  
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+  
+  .flip-card-front,
+  .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  
+  .flip-card-front {
+    background-color: #bbb;
+    color: black;
+  }
+  
+  .flip-card-back {
+    background-color: #4a5568;
+    color: white;
+    transform: rotateY(180deg);
+  
+    h1 {
+      color: white;
+    }
+  
+    p {
+      color: white;
+    }
+  }
+  
+  /* --------------------------- FOOTER --------------------------- */
+  #footerWrapper {
+    background-color: rgb(67, 64, 65);
+  }
+  
+  footer {
+    font-size: 1.2rem;
+    padding: 1rem $gutter;
+    color: white;
+    text-align: center;
+    line-height: $leading;
+  
+    a {
+      color: $sColor;
+    }
+  }
+  
